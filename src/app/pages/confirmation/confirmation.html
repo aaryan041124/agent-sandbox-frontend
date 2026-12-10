@@ -1,0 +1,33 @@
+<app-stepper current="confirmation" />
+<div class="card">
+  <h1>Application submitted</h1>
+  @if (e(); as en) {
+    <div class="alert alert--success" role="status">
+      Thank you, {{ en.personalInfo?.firstName }}. We have received your application.
+    </div>
+
+    <div class="confirmation-number">
+      <span id="conf-label">Confirmation number</span>
+      <strong aria-labelledby="conf-label">{{ en.confirmationNumber }}</strong>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Submitted</dt><dd>{{ en.submittedAt | date: 'medium' }}</dd></div>
+      <div><dt>Plan</dt><dd class="cap">{{ en.coverage?.planId }}, {{ en.coverage?.termYears }}-year term</dd></div>
+      <div><dt>Coverage amount</dt><dd>{{ en.coverage?.coverageAmount | currency: 'USD' : 'symbol' : '1.0-0' }}</dd></div>
+      <div><dt>Monthly premium</dt><dd>{{ en.monthlyPremium | currency: 'USD' }}</dd></div>
+      <div><dt>Beneficiaries</dt><dd>{{ en.beneficiaries.length }}</dd></div>
+    </dl>
+
+    <h2>What happens next</h2>
+    <ol class="next">
+      <li>We review your application, usually within 2 business days.</li>
+      <li>You will receive our decision at your account email.</li>
+      <li>Keep your confirmation number for any questions.</li>
+    </ol>
+  }
+  <div class="actions">
+    <button type="button" class="btn btn--secondary" (click)="print()">Print this page</button>
+    <button type="button" class="btn btn--primary" (click)="auth.logout()">Sign out</button>
+  </div>
+</div>

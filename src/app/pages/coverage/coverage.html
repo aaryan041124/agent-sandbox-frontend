@@ -1,0 +1,77 @@
+<app-stepper current="coverage" />
+<div class="card">
+  <h1>Choose your coverage</h1>
+  <p class="lead">Pick a plan, how much cover you need and for how long. Your monthly premium is shown on the review page.</p>
+
+  @if (loadError()) {
+    <div class="alert alert--error" role="alert">{{ loadError() }}</div>
+  }
+  @if (serverError()) {
+    <div class="alert alert--error" role="alert">{{ serverError() }}</div>
+  }
+  @if (submitted()) {
+    <app-error-summary [items]="errors()" />
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset [attr.aria-describedby]="showError('planId') ? 'planId-error' : null">
+      <legend>Plan</legend>
+      <div class="choices">
+        @for (plan of plans(); track plan.id; let first = $first) {
+          <label class="choice" [class.choice--selected]="form.controls.planId.value === plan.id">
+            <input type="radio" formControlName="planId" [value]="plan.id" [id]="'plan-' + plan.id" />
+            <span class="choice-body">
+              <span class="choice-title">{{ plan.name }}</span>
+              <span class="choice-text">{{ plan.description }}</span>
+              <ul class="features">
+                @for (f of plan.features; track f) {
+                  <li>{{ f }}</li>
+                }
+              </ul>
+            </span>
+          </label>
+        }
+      </div>
+      @if (showError('planId')) {
+        <p class="field-error" id="planId-error"><span class="visually-hidden">Error:</span> Choose a plan</p>
+      }
+    </fieldset>
+
+    <div class="grid">
+      <app-field inputId="coverageAmount" label="Coverage amount" [control]="form.controls.coverageAmount">
+        <select formControlName="coverageAmount">
+          @for (a of amounts; track a) {
+            <option [ngValue]="a">{{ a | currency: 'USD' : 'symbol' : '1.0-0' }}</option>
+          }
+        </select>
+      </app-field>
+      <app-field inputId="termYears" label="Term length" [control]="form.controls.termYears">
+        <select formControlName="termYears">
+          @for (t of terms; track t) {
+            <option [ngValue]="t">{{ t }} years</option>
+          }
+        </select>
+      </app-field>
+    </div>
+
+    <fieldset [attr.aria-describedby]="showError('smoker') ? 'smoker-error' : null">
+      <legend>Have you used tobacco or nicotine products in the last 12 months?</legend>
+      <div class="inline-choices">
+        <label class="radio"><input type="radio" formControlName="smoker" value="no" id="smoker-no" /> No</label>
+        <label class="radio"><input type="radio" formControlName="smoker" value="yes" id="smoker-yes" /> Yes</label>
+      </div>
+      @if (showError('smoker')) {
+        <p class="field-error" id="smoker-error">
+          <span class="visually-hidden">Error:</span> Select whether you have used tobacco in the last 12 months
+        </p>
+      }
+    </fieldset>
+
+    <div class="actions">
+      <a class="btn btn--secondary" routerLink="/personal-info">Back</a>
+      <button class="btn btn--primary" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Saving…' : 'Save and continue' }}
+      </button>
+    </div>
+  </form>
+</div>

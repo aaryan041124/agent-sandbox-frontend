@@ -1,0 +1,30 @@
+<a class="skip-link" href="#main" (click)="focusMain($event)">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Shieldwell Insurance home">
+      <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.1-4.1 1.4 1.4L11 16Z" />
+      </svg>
+      <span>Shieldwell</span>
+    </a>
+    @if (auth.isAuthenticated()) {
+      <div class="user">
+        <span class="user-name">{{ auth.fullName() }}</span>
+        <button type="button" class="btn btn--header" (click)="auth.logout()">Sign out</button>
+      </div>
+    }
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="container">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Shieldwell Insurance (demo application). Illustrative premiums only.</p>
+  </div>
+</footer>
+
+<div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">{{ announcement() }}</div>
