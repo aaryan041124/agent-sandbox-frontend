@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Greeting</title></head>
+<body>
+  <h1 id="greeting">Loading...</h1>
+  <script>
+    fetch("http://127.0.0.1:8000/api/greeting")
+      .then(r => r.json())
+      .then(d => { document.getElementById("greeting").textContent = d.message; })
+      .catch(() => { document.getElementById("greeting").textContent = "Backend unreachable"; });
+  </script>
+</body>
+</html>
