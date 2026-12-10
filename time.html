@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server time</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    #time { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    #error { color: #b00020; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Server time</h1>
+  <p id="time-label">Current UTC time from the backend:</p>
+  <div id="result" aria-live="polite">
+    <p id="time" aria-labelledby="time-label" role="status">Loading…</p>
+    <p id="error" role="alert" hidden></p>
+  </div>
+  <button id="refresh" type="button">Refresh</button>
+
+  <script>
+    var API_URL = "http://127.0.0.1:8000/api/time";
+    var timeEl = document.getElementById("time");
+    var errorEl = document.getElementById("error");
+
+    function load() {
+      errorEl.hidden = true;
+      timeEl.textContent = "Loading…";
+      fetch(API_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error("Server responded with HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          timeEl.textContent = data.iso;
+        })
+        .catch(function (err) {
+          timeEl.textContent = "";
+          errorEl.textContent = "Could not load the time: " + err.message +
+            ". Is the backend running at " + API_URL + "?";
+          errorEl.hidden = false;
+        });
+    }
+
+    document.getElementById("refresh").addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>
