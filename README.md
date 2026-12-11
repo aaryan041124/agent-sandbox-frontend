@@ -45,7 +45,7 @@ Set `BASE_URL` to test an already-running app.
 - Mobile-first layout, 44px touch targets, reflows at 320px, text resizes with user font size.
 - Skip link, landmarks, one `h1` per page. On every route change focus moves to the `h1` and the page title is announced.
 - Every input has a visible label. Hints and errors are tied with `aria-describedby`, and invalid fields get `aria-invalid`. Autocomplete tokens are set.
-- A failed submit shows an error summary that receives focus, with links to each field.
+- A failed submit shows an error summary (`role="alert"`, announced by screen readers) with links to each field.
 - Radio groups use `fieldset`/`legend`, the stepper uses `aria-current="step"`, and dynamic changes use polite live regions.
 - Visible focus ring, contrast ≥ 4.5:1, plus `prefers-reduced-motion`, forced-colors and print styles.
 - `e2e/accessibility.spec.ts` runs axe-core (WCAG 2.0–2.2 A/AA + best-practice) on every page and error state at
@@ -56,3 +56,12 @@ Set `BASE_URL` to test an already-running app.
 Fields are validated when they lose focus. If you leave a required field empty and then click a button below it,
 the error message appears on mousedown and pushes the button down, so the click can be lost. The Angular version
 behaves the same way at normal click speed.
+
+The following two behaviours are kept on purpose for strict 1:1 parity with the Angular app. Both are weaker for
+keyboard and screen-reader users and could be improved later:
+
+- **Error summary focus.** On the first failed submit, focus stays on the submit button; screen readers still
+  announce the summary because it is a `role="alert"`. From the second failed submit on, the summary receives focus.
+  (In Angular this came from the summary's `@ViewChild` not existing yet on the first submit.)
+- **Sign in / Create account toggle.** Switching modes replaces the toggle button, so keyboard focus returns to the
+  start of the page (`<body>`).

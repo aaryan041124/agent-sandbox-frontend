@@ -53,7 +53,9 @@ export function SignInPage() {
     setServerError('');
     form.markAllAsTouched();
     if (errors.length) {
-      setFocusSignal((n) => n + 1);
+      // Strict parity with the Angular app: the summary only receives focus if it was already
+      // shown before this submit (i.e. from the second failed submit on).
+      if (submitted) setFocusSignal((n) => n + 1);
       return;
     }
     const { fullName, email, password } = form.values;
@@ -135,17 +137,28 @@ export function SignInPage() {
       </form>
 
       <p className="switch">
+        {/* Distinct keys so the clicked button is replaced and focus drops to <body>, as in the Angular app */}
         {mode === 'signin' ? (
           <>
             {'New here? '}
-            <button type="button" className="link" onClick={() => setMode('register')}>
+            <button
+              key="to-register"
+              type="button"
+              className="link"
+              onClick={() => setMode('register')}
+            >
               Create an account
             </button>
           </>
         ) : (
           <>
             {'Already registered? '}
-            <button type="button" className="link" onClick={() => setMode('signin')}>
+            <button
+              key="to-signin"
+              type="button"
+              className="link"
+              onClick={() => setMode('signin')}
+            >
               Sign in
             </button>
           </>

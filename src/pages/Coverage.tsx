@@ -75,7 +75,9 @@ export function CoveragePage() {
     setServerError('');
     form.markAllAsTouched();
     if (errors.length) {
-      setFocusSignal((n) => n + 1);
+      // Strict parity with the Angular app: the summary only receives focus if it was already
+      // shown before this submit (i.e. from the second failed submit on).
+      if (submitted) setFocusSignal((n) => n + 1);
       return;
     }
     const v = form.values;

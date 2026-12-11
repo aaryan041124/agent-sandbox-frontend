@@ -93,17 +93,39 @@ test.describe('keyboard and screen-reader behaviour', () => {
     );
   });
 
-  test('a failed submit focuses the error summary, whose links focus the field', async ({
+  // Strict parity with the Angular app: the first failed submit announces the summary (role=alert)
+  // but leaves focus on the button; from the second failed submit on, the summary receives focus.
+  test('error summary: announced on the first failed submit, focused from the second', async ({
     page,
   }) => {
     await page.goto('/signin');
     await submit(page);
     const summary = page.getByRole('alert');
+    await expect(summary).toContainText('There is a problem');
+    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeFocused();
+    await submit(page);
     await expect(summary).toBeFocused();
     await summary.getByRole('link', { name: 'Enter password' }).click();
     await expect(page.getByLabel('Password')).toBeFocused();
     await expect(page.getByLabel('Password')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByLabel('Password')).toHaveAccessibleDescription('Error: Enter password');
+  });
+
+  // Strict parity with the Angular app: the toggle button is replaced, so focus returns to <body>.
+  test('switching between sign in and registration replaces the toggle button', async ({
+    page,
+  }) => {
+    await page.goto('/signin');
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused(); // initial focus has settled
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Create your account');
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement === document.body))
+      .toBe(true);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement === document.body))
+      .toBe(true);
   });
 
   test('hints and errors are announced as the field description', async ({ page }) => {

@@ -28,7 +28,9 @@ export function ReviewPage() {
     setServerError('');
     setConsentTouched(true);
     if (consentInvalid) {
-      setFocusSignal((n) => n + 1);
+      // Strict parity with the Angular app: the summary only receives focus if it was already
+      // shown before this submit (i.e. from the second failed submit on).
+      if (submitted) setFocusSignal((n) => n + 1);
       return;
     }
     setBusy(true);

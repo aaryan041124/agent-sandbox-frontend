@@ -115,7 +115,9 @@ export function BeneficiaryPage() {
       rs.map((r) => ({ ...r, touched: { fullName: true, relationship: true, percentage: true } })),
     );
     if (errors.length) {
-      setFocusSignal((n) => n + 1);
+      // Strict parity with the Angular app: the summary only receives focus if it was already
+      // shown before this submit (i.e. from the second failed submit on).
+      if (submitted) setFocusSignal((n) => n + 1);
       return;
     }
     setBusy(true);
