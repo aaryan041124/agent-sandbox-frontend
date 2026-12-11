@@ -28,17 +28,17 @@ Set `BASE_URL` to test an already-running app.
 
 ## Structure
 
-| Path | What | Angular equivalent |
-|---|---|---|
-| `src/routes.tsx` | routes, titles, lazy pages, guards as loaders | `app.routes.ts` |
-| `src/App.tsx` | shell: skip link, header, focus + announcement on navigation | `app.ts/html` |
-| `src/core/http.ts` | fetch wrapper: bearer token, 401 → `/signin?expired=1` | `auth.interceptor.ts` |
-| `src/core/session.ts`, `auth.ts` | session in `sessionStorage`, login/register/logout | `auth.service.ts` |
-| `src/core/enrollment.ts` | enrolment API + shared state | `enrollment.service.ts` |
-| `src/core/guards.ts` | step guard rules | `guards.ts` |
-| `src/core/validators.ts`, `use-form.ts` | ports of Angular's validators, small form hook | Reactive Forms |
-| `src/shared/` | `Field`, `ErrorSummary`, `Stepper` | `shared/` |
-| `src/pages/` | one component per page | `pages/` |
+| Path                                    | What                                                         | Angular equivalent      |
+| --------------------------------------- | ------------------------------------------------------------ | ----------------------- |
+| `src/routes.tsx`                        | routes, titles, lazy pages, guards as loaders                | `app.routes.ts`         |
+| `src/App.tsx`                           | shell: skip link, header, focus + announcement on navigation | `app.ts/html`           |
+| `src/core/http.ts`                      | fetch wrapper: bearer token, 401 → `/signin?expired=1`       | `auth.interceptor.ts`   |
+| `src/core/session.ts`, `auth.ts`        | session in `sessionStorage`, login/register/logout           | `auth.service.ts`       |
+| `src/core/enrollment.ts`                | enrolment API + shared state                                 | `enrollment.service.ts` |
+| `src/core/guards.ts`                    | step guard rules                                             | `guards.ts`             |
+| `src/core/validators.ts`, `use-form.ts` | ports of Angular's validators, small form hook               | Reactive Forms          |
+| `src/shared/`                           | `Field`, `ErrorSummary`, `Stepper`                           | `shared/`               |
+| `src/pages/`                            | one component per page                                       | `pages/`                |
 
 ## Accessibility (WCAG 2.2 AA)
 
