@@ -35,7 +35,7 @@ body {
   background: var(--c-bg);
 }
 
-app-root { display: flex; flex-direction: column; flex: 1; }
+#root { display: flex; flex-direction: column; flex: 1; }
 main { flex: 1; padding-block: 1rem 2.5rem; outline: none; }
 .container { width: 100%; max-width: 52rem; margin-inline: auto; padding-inline: 1rem; }
 
